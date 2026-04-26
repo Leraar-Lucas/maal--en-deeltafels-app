@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Tafels Trainer</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    text-align: center;
+    margin: 0;
+}
+
+header {
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    font-size: 22px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    margin: 20px auto;
+    width: 320px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #3498db;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2980b9;
+}
+
+input {
+    padding: 10px;
+    font-size: 18px;
+    width: 100px;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.stats {
+    font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<header>Tafels Trainer (maal & deel tot 10)</header>
+
+<div class="container">
+
+<!-- START SCHERM -->
+<div id="start">
+    <div class="card">
+        <h2>Kies modus</h2>
+        <button onclick="startMode('maal')">Maaltafels</button>
+        <button onclick="startMode('deel')">Deeltafels</button>
+    </div>
+</div>
+
+<!-- OEFENSCHERM -->
+<div id="app" class="hidden">
+    <div class="card">
+        <h2 id="vraag"></h2>
+        <input id="antwoord" type="number">
+        <br>
+        <button onclick="checkAntwoord()">Controleer</button>
+        <p id="feedback"></p>
+    </div>
+
+    <div class="stats">
+        ✅ Juist: <span id="juist">0</span> |
+        ❌ Fout: <span id="fout">0</span>
+    </div>
+
+    <button onclick="reset()">Opnieuw starten</button>
+</div>
+
+</div>
+
+<script>
+let modus = "maal";
+let a, b, correctAntwoord;
+let juist = 0;
+let fout = 0;
+
+function startMode(m) {
+    modus = m;
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    nieuweVraag();
+}
+
+function nieuweVraag() {
+    a = Math.floor(Math.random() * 10) + 1;
+    b = Math.floor(Math.random() * 10) + 1;
+
+    if (modus === "maal") {
+        correctAntwoord = a * b;
+        document.getElementById("vraag").innerText = `${a} × ${b} = ?`;
+    } else {
+        correctAntwoord = a;
+        let product = a * b;
+        document.getElementById("vraag").innerText = `${product} ÷ ${b} = ?`;
+    }
+
+    document.getElementById("antwoord").value = "";
+    document.getElementById("feedback").innerText = "";
+}
+
+function checkAntwoord() {
+    let antwoord = parseInt(document.getElementById("antwoord").value);
+
+    if (antwoord === correctAntwoord) {
+        juist++;
+        document.getElementById("feedback").innerText = "✔️ Juist!";
+    } else {
+        fout++;
+        document.getElementById("feedback").innerText = `❌ Fout! Antwoord was ${correctAntwoord}`;
+    }
+
+    document.getElementById("juist").innerText = juist;
+    document.getElementById("fout").innerText = fout;
+
+    setTimeout(nieuweVraag, 1000);
+}
+
+function reset() {
+    juist = 0;
+    fout = 0;
+    document.getElementById("juist").innerText = 0;
+    document.getElementById("fout").innerText = 0;
+    document.getElementById("app").classList.add("hidden");
+    document.getElementById("start").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
